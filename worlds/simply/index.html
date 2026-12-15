@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simply · Dorfy Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Black from the very first moment when coming through the portal (before the CSS file loads) -->
+  <style>html.from-portal, html.from-portal body { background: #000; }</style>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem('portal') === 'simply') document.documentElement.classList.add('from-portal');
+    } catch (e) {}
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas class="arrival" id="arrival" aria-hidden="true"></canvas>
+
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="fireflies" id="fireflies" aria-hidden="true"></canvas>
+
+  <!-- The little rabbit in the corner: watches the cursor, hops when clicked -->
+  <div class="buddy" id="buddy">
+    <div class="buddy-bubble" id="buddyBubble">Psst… I'm watching you</div>
+    <canvas class="buddy-canvas" id="buddyCanvas" aria-label="Rabbit hero. Click him!" role="img"></canvas>
+  </div>
+
+  <header class="top">
+    <a class="back" href="../../index.html?from=simply">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      DORFY<span>/UNIVERSE</span>
+    </a>
+    <div class="world-tag">WORLD 02</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="kicker">A RABBIT'S TALE · 3D ACTION</div>
+        <h1 class="title">Simply</h1>
+        <p class="lead">A small rabbit, a big sword and a meadow full of wolves. Explore, fight, collect potions and grow stronger with every level.</p>
+        <div class="buttons">
+          <a class="btn btn-main" href="https://dorfy373.itch.io/simply" target="_blank" rel="noopener">Download for Windows</a>
+          <a class="btn btn-ghost" href="#gameplay">Watch gameplay</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="about">
+      <div class="card-num">01</div>
+      <h2>The game</h2>
+      <p>Simply is a third-person 3D action game. You play a little rabbit hero who explores a stylized meadow, fights wolves with a sword, picks up weapons and potions, and levels up after every battle.</p>
+      <ul class="chips">
+        <li>Sword combat</li>
+        <li>Two weapon slots</li>
+        <li>Healing potions</li>
+        <li>Stamina &amp; sprint</li>
+        <li>Levels &amp; XP</li>
+        <li>Third-person camera</li>
+      </ul>
+    </section>
+
+    <section class="card" id="gameplay">
+      <div class="card-num">02</div>
+      <h2>Gameplay</h2>
+      <div class="video">
+        <video controls preload="none" playsinline poster="assets/gameplay-poster.jpg">
+          <source src="assets/gameplay.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery">
+        <button class="shot" data-full="assets/menu.jpg" aria-label="Main menu art"><img src="assets/menu-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/meadow.jpg" aria-label="Meadow screenshot"><img src="assets/meadow-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/fight.jpg" aria-label="Fight with a wolf"><img src="assets/fight-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/explore.jpg" aria-label="Exploring screenshot"><img src="assets/explore-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/death.jpg" aria-label="You died screen"><img src="assets/death-thumb.jpg" alt="" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="card" id="play">
+      <div class="card-num">03</div>
+      <h2>How to play</h2>
+      <ol class="steps">
+        <li><b>Open the itch.io page</b> and press <b>Download</b> (Windows build).</li>
+        <li><b>Unzip</b> the downloaded archive into any folder.</li>
+        <li>Run the game's <b>.exe</b> file.</li>
+        <li>If Windows shows <i>"Windows protected your PC"</i>, press <b>More info → Run anyway</b>. This is normal for small indie games.</li>
+      </ol>
+      <h3>Controls</h3>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+        <div><dt><kbd>Mouse</kbd></dt><dd>Look around</dd></div>
+        <div><dt><kbd>LMB</kbd></dt><dd>Attack</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Jump</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>Crouch</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>Interact</dd></div>
+        <div><dt><kbd>1</kbd><kbd>2</kbd></dt><dd>Switch weapon</dd></div>
+        <div><dt><kbd>3</kbd><kbd>4</kbd></dt><dd>Use potion</dd></div>
+        <div><dt><kbd>Wheel</kbd></dt><dd>Camera zoom</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div>
+      </dl>
+      <a class="btn btn-main" href="https://dorfy373.itch.io/simply" target="_blank" rel="noopener">Get it on itch.io</a>
+    </section>
+
+    <section class="card" id="story">
+      <div class="card-num">04</div>
+      <h2>Why I made it</h2>
+      <p>The rabbit started with a picture on Pinterest. I loved the idea, and a hero needs a way to fight, so I gave him a sword.</p>
+      <p>The name says it all: Simply is easy to get into. No complicated rules. Walk, explore, fight when you feel like it, and just enjoy the meadow.</p>
+      <p>I made it solo over one summer, and every model in the game is my own. The hardest parts were building my own character and writing the scripts. It was my first combat system, and AI often gave me wrong answers, so I learned to figure things out myself. Surprisingly, the camera and the interface were the easy part.</p>
+      <p>Simply is finished: a portfolio piece that shows I can build a complete 3D action game on my own.</p>
+      <div class="made-with"><span>Unity</span><span>Blender</span><span>Mixamo animations</span></div>
+    </section>
+
+    <section class="outro">
+      <p>The meadow is quiet again.</p>
+      <a class="btn btn-ghost" href="../../index.html?from=simply">Back to the universe</a>
+    </section>
+  </main>
+
+  <div class="viewer" id="viewer" hidden>
+    <img id="viewerImg" src="" alt="Screenshot">
+    <button class="viewer-close" id="viewerClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

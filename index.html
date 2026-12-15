@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorfy Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- General fonts: Unbounded (headings), Onest (subheadings), Inter (text). The rest are world fonts. -->
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800;1,900&family=Fredoka:wght@600;700&family=Inter:wght@400;500;700&family=Onest:wght@400;500;600&family=Press+Start+2P&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js from CDN: no build step needed, works with Live Server -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body id="top" class="locked">
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+    <h1 class="intro-title">
+      <span class="visually-hidden">DORFY </span>
+      <span class="intro-sub" id="introSub">UNIVERSE</span>
+    </h1>
+    <div class="intro-bottom">
+      <div class="intro-bar"><div class="intro-bar-fill" id="introBarFill"></div></div>
+      <div class="intro-percent" id="introPercent">LOADING 0%</div>
+      <div class="intro-press" id="introPress">PRESS ANY KEY</div>
+    </div>
+  </div>
+
+  <!-- PROJECT ROW -->
+  <div class="app" id="app">
+    <canvas class="stage" id="stage"></canvas>
+
+    <header class="topbar">
+      <div class="brand">DORFY<span>/UNIVERSE</span></div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Name labels under each project (placed by JavaScript) -->
+    <div class="labels" id="labels"></div>
+
+    <button class="arrow arrow-left" id="prevBtn" aria-label="Previous project">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="arrow arrow-right" id="nextBtn" aria-label="Next project">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+
+    <div class="row-hint" id="rowHint">CLICK A PROJECT TO BRING IT TO THE CENTER · CLICK AGAIN TO OPEN</div>
+
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about me">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span>ABOUT ME</span>
+    </a>
+
+    <!-- PROJECT PAGE (opens on the right side) -->
+    <section class="detail" id="detail" aria-hidden="true">
+      <button class="back-btn" id="backBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        All projects
+      </button>
+
+      <div class="detail-kicker" id="detailKicker"></div>
+      <h1 class="detail-name" id="detailName"></h1>
+      <div class="detail-tags" id="detailTags"></div>
+      <p class="detail-desc" id="detailDesc"></p>
+
+      <dl class="detail-facts" id="detailFacts"></dl>
+
+      <div class="banner-wrap" id="banner">
+        <div class="banner" id="bannerCard">
+          <img class="banner-img" id="bannerImg" src="" alt="">
+          <div class="banner-shade"></div>
+          <div class="banner-shine"></div>
+          <span class="banner-chip">KEY ART</span>
+          <div class="banner-title" id="bannerTitle"></div>
+        </div>
+        <div class="banner-gallery" id="bannerGallery"></div>
+      </div>
+
+      <a class="enter-btn" id="enterBtn" href="#">Enter world →</a>
+    </section>
+  </div>
+
+  <!-- ABOUT ME -->
+  <main class="page" id="page">
+    <section class="about" id="about">
+      <div class="about-intro reveal">
+        <div class="section-kicker">ABOUT ME</div>
+        <h2 class="about-title">Hi, I'm Egor.<br><span>I build worlds.</span></h2>
+        <p class="about-text">
+          Game developer, 3D artist and web maker, also known as <strong>DorfySama</strong>.
+          I make games in Unity, model and texture my own 3D assets, and turn ideas into
+          interactive websites. Everything I create lives here, in this universe.
+        </p>
+        <div class="about-studio">
+          <span class="studio-dot"></span>
+          Studio: <strong>DSAMA Creations</strong>
+        </div>
+      </div>
+
+      <div class="about-stats reveal">
+        <div class="stat">
+          <div class="stat-number">3</div>
+          <div class="stat-label">games released or in progress</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">3D</div>
+          <div class="stat-label">own models, textures, animation</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">ideas waiting for a world</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="section-kicker reveal">WHAT I DO</div>
+      <div class="skill-grid">
+        <article class="skill reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v4M5 13h4M15.5 12.5h.01M18 14.5h.01"/></svg>
+          </div>
+          <h3>Games</h3>
+          <p>From idea to playable build in Unity: gameplay, UI, controls, polish.</p>
+          <div class="skill-tags">Unity · C# · HDRP · UI Toolkit</div>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 12 21 7M12 12 3 7M12 12v10"/></svg>
+          </div>
+          <h3>3D art</h3>
+          <p>Stylized models, hand-painted textures and characters ready for games.</p>
+          <div class="skill-tags">Blender · Substance Painter</div>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+          </div>
+          <h3>Video</h3>
+          <p>Gameplay trailers, edits and showcase videos for games and projects.</p>
+          <div class="skill-tags">DaVinci Resolve</div>
+        </article>
+        <article class="skill reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>
+          </div>
+          <h3>Websites</h3>
+          <p>Interactive sites with 3D, animation and a look nobody else has.</p>
+          <div class="skill-tags">HTML · CSS · JavaScript · Three.js</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tools reveal" aria-label="Tools I use">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>Unity</span><span>C#</span><span>C++</span><span>Blender</span><span>Substance Painter</span><span>DaVinci Resolve</span><span>Three.js</span><span>JavaScript</span><span>Git</span>
+          <span aria-hidden="true">Unity</span><span aria-hidden="true">C#</span><span aria-hidden="true">C++</span><span aria-hidden="true">Blender</span><span aria-hidden="true">Substance Painter</span><span aria-hidden="true">DaVinci Resolve</span><span aria-hidden="true">Three.js</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Git</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-kicker reveal">CONTACT</div>
+      <h2 class="contact-title reveal">Have an idea?<br><span>Let's build its world.</span></h2>
+      <div class="contact-links reveal">
+        <a class="contact-link primary" href="mailto:dsamacreations@gmail.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">dsamacreations@gmail.com</span>
+        </a>
+        <a class="contact-link" href="https://t.me/DorfySama" target="_blank" rel="noopener">
+          <span class="contact-label">Telegram</span>
+          <span class="contact-value">@DorfySama</span>
+        </a>
+        <a class="contact-link" href="https://github.com/DorfySama" target="_blank" rel="noopener">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">DorfySama</span>
+        </a>
+        <a class="contact-link" href="https://dorfy373.itch.io" target="_blank" rel="noopener">
+          <span class="contact-label">itch.io</span>
+          <span class="contact-value">dorfy373.itch.io</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Egor Batîri · DSAMA Creations</span>
+      <a href="#top" id="toTop">Back to the universe ↑</a>
+    </footer>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

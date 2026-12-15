@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top-Down Shooter · Dorfy Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- Black from the very first moment when coming through the portal (before the CSS file loads) -->
+  <style>html.from-portal, html.from-portal body { background: #000; }</style>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      if (sessionStorage.getItem('portal') === 'top-down-shooter') document.documentElement.classList.add('from-portal');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <canvas class="arrival" id="arrival" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="back" href="../../index.html?from=top-down-shooter">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      DORFY<span>/UNIVERSE</span>
+    </a>
+    <div class="world-tag">WORLD 03</div>
+  </header>
+
+  <!-- HERO: a tiny playable arena -->
+  <section class="hero" id="hero">
+    <canvas class="arena" id="arena" aria-label="Mini game: the frog follows your cursor, click to attack skeletons" role="img"></canvas>
+    <div class="hero-text">
+      <div class="kicker">PRESS START</div>
+      <h1 class="title">Top-Down<br>Shooter</h1>
+      <p class="lead">A tiny frog against skeleton hordes. Pixel art, quick fights, one brave hero.</p>
+      <div class="buttons">
+        <a class="btn btn-main" href="https://dorfy373.itch.io/2d-top-down-shooter" target="_blank" rel="noopener">Download</a>
+        <a class="btn btn-ghost" href="#gameplay">Gameplay</a>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="score">SKELETONS <span id="score">0</span></div>
+      <div class="help">MOVE THE FLY · THE FROG FOLLOWS<br>CLICK · TONGUE ATTACK!</div>
+    </div>
+  </section>
+
+  <main>
+    <section class="card" id="about">
+      <div class="card-num">01</div>
+      <h2>The game</h2>
+      <p>A top-down 2D action game made in Unity. You are a little frog in a pixel forest full of skeleton warriors with axes. Dodge, dash and strike back before they surround you.</p>
+      <ul class="chips">
+        <li>Pixel art</li>
+        <li>Melee combat</li>
+        <li>Dash</li>
+        <li>Smart enemy AI</li>
+        <li>Knockback &amp; hit flash</li>
+        <li>Destructible plants</li>
+      </ul>
+    </section>
+
+    <section class="card" id="gameplay">
+      <div class="card-num">02</div>
+      <h2>Gameplay</h2>
+      <div class="video">
+        <video controls preload="none" playsinline poster="assets/gameplay-poster.jpg">
+          <source src="assets/gameplay.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery">
+        <button class="shot" data-full="assets/menu.jpg" aria-label="Main menu"><img src="assets/menu-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/forest.jpg" aria-label="Forest"><img src="assets/forest-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/fight.jpg" aria-label="Fight"><img src="assets/fight-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/skeleton.jpg" aria-label="Skeleton attack"><img src="assets/skeleton-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/gameover.jpg" aria-label="Game over screen"><img src="assets/gameover-thumb.jpg" alt="" loading="lazy"></button>
+      </div>
+    </section>
+
+    <section class="card" id="play">
+      <div class="card-num">03</div>
+      <h2>How to play</h2>
+      <ol class="steps">
+        <li><b>Open the itch.io page</b> and press <b>Download</b> (Windows build).</li>
+        <li><b>Unzip</b> the downloaded archive into any folder.</li>
+        <li>Run the game's <b>.exe</b> file.</li>
+        <li>If Windows shows <i>"Windows protected your PC"</i>, press <b>More info → Run anyway</b>. This is normal for small indie games.</li>
+      </ol>
+      <h3>Controls</h3>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+        <div><dt><kbd>LMB</kbd></dt><dd>Attack</dd></div>
+        <div><dt><kbd>Q</kbd></dt><dd>Dash</dd></div>
+      </dl>
+      <a class="btn btn-main" href="https://dorfy373.itch.io/2d-top-down-shooter" target="_blank" rel="noopener">Get it on itch.io</a>
+    </section>
+
+    <section class="card" id="story">
+      <div class="card-num">04</div>
+      <h2>Why I made it</h2>
+      <p>This was my very first 2D game. I wanted to learn how 2D games are made, so I followed YouTube tutorials step by step and built it without any AI help.</p>
+      <p>While looking for art, I found this frog and fell for it right away: it is unusual and full of character. Then I searched for skeleton warriors that match its pixel style, and the forest fight was born.</p>
+      <p>I made it solo in about two months, learning as I went. The hardest part was the skeletons' AI: making them find a way around trees and stop at the right distance to swing their axes. Making hits feel good, with knockback and a short flash, took many tries too.</p>
+      <p>The game is finished. Today I would build it much faster, and that is the best proof of how much it taught me.</p>
+      <div class="made-with"><span>Unity 2D</span><span>NavMesh AI</span><span>Pixel art assets</span><span>YouTube tutorials</span></div>
+    </section>
+
+    <section class="outro">
+      <p>GAME OVER?</p>
+      <a class="btn btn-ghost" href="../../index.html?from=top-down-shooter">Back to the universe</a>
+    </section>
+  </main>
+
+  <div class="viewer" id="viewer" hidden>
+    <img id="viewerImg" src="" alt="Screenshot">
+    <button class="viewer-close" id="viewerClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

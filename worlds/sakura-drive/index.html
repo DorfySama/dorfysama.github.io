@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sakura Drive · Dorfy Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,500;0,600;1,800;1,900&family=Inter:wght@400;500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Black from the very first moment when coming through the portal (before the CSS file loads) -->
+  <style>html.from-portal, html.from-portal body { background: #000; }</style>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Coming through the portal: start black right away, before anything else draws
+    try {
+      if (sessionStorage.getItem('portal') === 'sakura-drive') document.documentElement.classList.add('from-portal');
+    } catch (e) {}
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Portal arrival: black void with neon particles, the world opens from the center -->
+  <canvas class="arrival" id="arrival" aria-hidden="true"></canvas>
+
+  <!-- Background layers -->
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
+  <canvas class="car-canvas" id="carCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sakura branches in the top corners (right one is the same picture, mirrored) -->
+  <img class="branch branch-left" src="assets/branch.webp" alt="" aria-hidden="true">
+  <img class="branch branch-right" src="assets/branch.webp" alt="" aria-hidden="true">
+
+  <header class="top">
+    <a class="back" href="../../index.html?from=sakura-drive">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      DORFY<span>/UNIVERSE</span>
+    </a>
+    <div class="world-tag">WORLD 01</div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-text">
+        <div class="kicker">FREE-ROAM · DRIFT · NIGHT SAKURA</div>
+        <h1 class="title"><span>Sakura</span><span>Drive</span></h1>
+        <p class="lead">A Nissan Silvia S15, a sakura island and no rules. Drift around the lake, through torii gates and pine forests, from sunrise to a sky full of stars.</p>
+        <div class="buttons">
+          <a class="btn btn-main" href="https://dorfy373.itch.io/sakura-drive" target="_blank" rel="noopener">
+            <span>Download for Windows</span>
+          </a>
+          <a class="btn btn-ghost" href="#gameplay"><span>Watch gameplay</span></a>
+        </div>
+        <div class="hint">MOVE THE MOUSE · THE CAR IS WATCHING<br>SCROLL · IT DRIVES</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="block" data-side="left" id="about">
+      <div class="block-num">01</div>
+      <h2>The game</h2>
+      <p>Sakura Drive is free-roam driving on a small island. No races, no timers, no scores. Just you, the car and the road. Slide through corners, hit nitro on the straights and stop wherever the view is beautiful.</p>
+      <ul class="chips">
+        <li>Free-roam island</li>
+        <li>Drift &amp; nitro</li>
+        <li>Morning · day · sunset · night · stars</li>
+        <li>Hand-textured S15</li>
+      </ul>
+      <div class="skies">
+        <img src="assets/sky-morning-thumb.jpg" alt="Morning sky in Sakura Drive" loading="lazy">
+        <img src="assets/sky-day-thumb.jpg" alt="Day sky in Sakura Drive" loading="lazy">
+        <img src="assets/sky-sunset-thumb.jpg" alt="Sunset in Sakura Drive" loading="lazy">
+        <img src="assets/sky-night-thumb.jpg" alt="Night in Sakura Drive" loading="lazy">
+        <img src="assets/sky-stars-thumb.jpg" alt="Starry sky in Sakura Drive" loading="lazy">
+      </div>
+    </section>
+
+    <!-- GAMEPLAY -->
+    <section class="block" data-side="right" id="gameplay">
+      <div class="block-num">02</div>
+      <h2>Gameplay</h2>
+      <div class="video">
+        <video controls preload="none" playsinline poster="assets/gameplay-poster.jpg">
+          <source src="assets/gameplay.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="shot" data-full="assets/torii.jpg" aria-label="Torii gate screenshot"><img src="assets/torii-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/drift-island.jpg" aria-label="Drift screenshot"><img src="assets/drift-island-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/island.jpg" aria-label="Island screenshot"><img src="assets/island-thumb.jpg" alt="" loading="lazy"></button>
+        <button class="shot" data-full="assets/hud.jpg" aria-label="Night drive screenshot"><img src="assets/hud-thumb.jpg" alt="" loading="lazy"></button>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="block" data-side="left" id="download">
+      <div class="block-num">03</div>
+      <h2>How to play</h2>
+      <ol class="steps">
+        <li><b>Open the itch.io page</b> and press <b>Download</b> (Windows build).</li>
+        <li><b>Unzip</b> the downloaded archive into any folder.</li>
+        <li>Run the game's <b>.exe</b> file.</li>
+        <li>If Windows shows <i>"Windows protected your PC"</i>, press <b>More info → Run anyway</b>. This is normal for small indie games.</li>
+      </ol>
+      <h3>Controls</h3>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd><kbd>↑</kbd></dt><dd>Gas</dd></div>
+        <div><dt><kbd>S</kbd><kbd>↓</kbd></dt><dd>Reverse</dd></div>
+        <div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Handbrake</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Nitro</dd></div>
+        <div><dt><kbd>Ctrl</kbd></dt><dd>Brake</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>Switch camera</dd></div>
+        <div><dt><kbd>L</kbd></dt><dd>Headlights</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Reset car</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div>
+      </dl>
+      <a class="btn btn-main" href="https://dorfy373.itch.io/sakura-drive" target="_blank" rel="noopener"><span>Get it on itch.io</span></a>
+    </section>
+
+    <!-- STORY -->
+    <section class="block" data-side="right" id="story">
+      <div class="block-num">04</div>
+      <h2>Why I made it</h2>
+      <p>I wanted my first car game to be about one simple feeling: get in and just drive. No timers, no rivals, no score to beat. The island is small on purpose. It's a place to relax, take a corner sideways and enjoy the ride.</p>
+      <p>I chose the Japanese night-sakura style because it's unusual and it makes everything look beautiful. A car from the 90s, the Nissan Silvia S15, fit that mood perfectly.</p>
+      <p>I built it solo in about three months of weekends, roughly a month of full-time work. The hardest part was the car physics, and it was my first time making a full game interface with settings. AI helped me along the way: Claude with the code, ChatGPT with images.</p>
+      <p>Sakura Drive is a finished portfolio piece, made to show what I can build.</p>
+      <div class="made-with">
+        <span>Unity HDRP</span><span>Blender</span><span>Substance Painter</span><span>UI Toolkit</span>
+      </div>
+    </section>
+
+    <section class="outro">
+      <p>That's the end of the road.</p>
+      <a class="btn btn-ghost" href="../../index.html?from=sakura-drive"><span>Back to the universe</span></a>
+    </section>
+  </main>
+
+  <!-- Speedometer: shows how fast you scroll -->
+  <div class="speedo" id="speedo" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <path class="speedo-track" d="M22 94 A48 48 0 1 1 98 94"/>
+      <path class="speedo-fill" id="speedoFill" d="M22 94 A48 48 0 1 1 98 94"/>
+      <line class="speedo-needle" id="speedoNeedle" x1="60" y1="60" x2="60" y2="22"/>
+      <circle cx="60" cy="60" r="5" fill="#fff"/>
+    </svg>
+    <div class="speedo-value"><span id="speedoValue">0</span> km/h</div>
+  </div>
+
+  <!-- Screenshot viewer -->
+  <div class="viewer" id="viewer" hidden>
+    <img id="viewerImg" src="" alt="Screenshot">
+    <button class="viewer-close" id="viewerClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
